@@ -4,7 +4,7 @@ const MetaphorSchema = new mongoose.Schema(
   {
     text: {
       type: String,
-      required: [true, 'Le texte de la métaphore est requis.'],
+      required: [true, "Le texte de l'analogie est requis."],
       unique: true,
       trim: true,
     },

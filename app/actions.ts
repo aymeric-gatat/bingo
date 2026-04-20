@@ -72,7 +72,7 @@ export async function deleteMetaphor(id: string) {
     return { success: true };
   } catch (err) {
     console.error(err);
-    return { error: 'Impossible de supprimer cette métaphore.' };
+    return { error: 'Impossible de supprimer cette analogie.' };
   }
 }
 

@@ -45,7 +45,7 @@ function TopMetaphors({ metaphors }: { metaphors: TopMetaphor[] }) {
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
       <div className="flex items-center gap-2 mb-5">
         <Repeat2 size={17} className="text-indigo-500" />
-        <h3 className="text-base font-semibold text-gray-700">Métaphores les plus répétées</h3>
+        <h3 className="text-base font-semibold text-gray-700">Analogies les plus répétées</h3>
       </div>
       <ol className="space-y-3">
         {metaphors.map((m, i) => {
@@ -93,7 +93,7 @@ export default async function StatsPage() {
         <div>
           <h2 className="text-xl font-bold text-gray-800">Statistiques</h2>
           <p className="text-sm text-gray-400 mt-1">
-            Vue d&apos;ensemble de la production métaphorique du patron
+            Vue d&apos;ensemble de la production analogique du patron
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export default async function StatsPage() {
           <div className="bg-indigo-50 border border-indigo-100 rounded-2xl px-6 py-4 flex items-center gap-3">
             <Repeat2 size={20} className="text-indigo-500 shrink-0" />
             <p className="text-sm text-indigo-700">
-              Le patron a dit ses métaphores{' '}
+              Le patron a dit ses analogies{' '}
               <span className="font-bold text-indigo-900">{totalOccurrences} fois</span> au total
               depuis le début.
             </p>

@@ -15,8 +15,8 @@ export default function MetaphorForm() {
   const formRef = useRef<HTMLFormElement>(null);
 
   function validate(text: string): string | null {
-    if (!text || text.trim() === "") return "Veuillez saisir une métaphore avant de soumettre.";
-    if (text.trim().length < 4) return "La métaphore est trop courte (minimum 4 caractères).";
+    if (!text || text.trim() === "") return "Veuillez saisir une analogie avant de soumettre.";
+    if (text.trim().length < 4) return "L'analogie est trop courte (minimum 4 caractères).";
     return null;
   }
 
@@ -49,14 +49,14 @@ export default function MetaphorForm() {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
       <h2 className="text-lg font-semibold text-gray-700 mb-4">
-        Enregistrer une métaphore
+        Enregistrer une analogie
       </h2>
 
       <form ref={formRef} action={handleSubmit} className="flex flex-col sm:flex-row gap-3">
         <input
           type="text"
           name="text"
-          placeholder="Saisir la métaphore du patron..."
+          placeholder="Saisir l'analogie du patron..."
           disabled={isPending}
           className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400
                      focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent

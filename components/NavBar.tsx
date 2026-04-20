@@ -1,8 +1,8 @@
-import Link from 'next/link';
-import { Sparkles, BarChart2, List, Grid2x2 } from 'lucide-react';
+import Link from "next/link";
+import { Sparkles, BarChart2, List, Grid2x2 } from "lucide-react";
 
 interface Props {
-  currentPage: 'home' | 'stats' | 'bingo';
+  currentPage: "home" | "stats" | "bingo";
 }
 
 export default function NavBar({ currentPage }: Props) {
@@ -14,8 +14,8 @@ export default function NavBar({ currentPage }: Props) {
             <Sparkles size={20} className="text-indigo-600" />
           </div>
           <div>
-            <p className="text-base font-bold text-gray-900 leading-tight">Le Métaphoroscope</p>
-            <p className="text-xs text-gray-400">Archivage des métaphores du patron</p>
+            <p className="text-base font-bold text-gray-900 leading-tight">Le Coin Réu</p>
+            <p className="text-xs text-gray-400">Archivage des pépites du patron</p>
           </div>
         </div>
 
@@ -23,9 +23,7 @@ export default function NavBar({ currentPage }: Props) {
           <Link
             href="/"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-              currentPage === 'home'
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+              currentPage === "home" ? "bg-indigo-50 text-indigo-700" : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
             }`}
           >
             <List size={15} />
@@ -34,9 +32,7 @@ export default function NavBar({ currentPage }: Props) {
           <Link
             href="/stats"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-              currentPage === 'stats'
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+              currentPage === "stats" ? "bg-indigo-50 text-indigo-700" : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
             }`}
           >
             <BarChart2 size={15} />
@@ -45,9 +41,7 @@ export default function NavBar({ currentPage }: Props) {
           <Link
             href="/bingo"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-              currentPage === 'bingo'
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+              currentPage === "bingo" ? "bg-indigo-50 text-indigo-700" : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
             }`}
           >
             <Grid2x2 size={15} />

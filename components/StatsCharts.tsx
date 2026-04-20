@@ -109,7 +109,7 @@ function CustomTooltip({
     <div className="bg-white border border-gray-200 rounded-xl px-3 py-2 shadow-md text-sm">
       <p className="font-semibold text-gray-700">{label}</p>
       <p className="text-indigo-600 mt-0.5">
-        {value} métaphore{value !== 1 ? 's' : ''}
+        {value} analogie{value !== 1 ? 's' : ''}
       </p>
     </div>
   );

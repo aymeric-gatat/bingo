@@ -37,7 +37,7 @@ function buildBoard(metaphors: string[]): string[] {
 
   let pool: string[] = [];
   if (metaphors.length === 0) {
-    pool = Array.from({ length: 24 }, (_, i) => `Métaphore ${i + 1}`);
+    pool = Array.from({ length: 24 }, (_, i) => `Analogie ${i + 1}`);
   } else {
     while (pool.length < 24) pool.push(...metaphors);
     pool = shuffle(pool.slice(0, 24));
@@ -114,12 +114,13 @@ export default function BingoBoard({ metaphors }: Props) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Bingo des métaphores</h2>
+          <h2 className="text-xl font-bold text-gray-800">Bingo des analogies</h2>
           <p className="text-sm text-gray-400 mt-1">
-            Cochez une case quand le patron dit la métaphore !
+            Cochez une case quand le patron dit l'analogie !
           </p>
         </div>
         <button
+          type="button"
           onClick={newGame}
           className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition shadow-sm"
         >
@@ -149,6 +150,7 @@ export default function BingoBoard({ metaphors }: Props) {
             return (
               <button
                 key={i}
+                type="button"
                 onClick={() => toggleCell(i)}
                 disabled={isFree}
                 title={isFree ? undefined : text}
