@@ -26,6 +26,11 @@ const MetaphorSchema = new mongoose.Schema(
       type: [Date],
       default: [],
     },
+    likes: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
     createdAt: {
       type: Date,
       default: Date.now,

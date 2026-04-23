@@ -2,11 +2,13 @@ import { Trash2, Quote, Repeat2 } from "lucide-react";
 import { getMetaphors, deleteMetaphor } from "@/app/actions";
 import MetaphorForm from "@/components/MetaphorForm";
 import NavBar from "@/components/NavBar";
+import LikeButton from "@/components/LikeButton";
 
 interface Metaphor {
   _id: string;
   text: string;
   count: number;
+  likes: number;
   occurrences: string[]; // ISO date strings, one per occurrence
   createdAt: string;
 }
@@ -77,6 +79,7 @@ export default async function Home() {
                     <th className="text-left px-6 py-3 font-medium text-gray-500">Analogie</th>
                     <th className="text-center px-4 py-3 font-medium text-gray-500 whitespace-nowrap w-20">Fois dite</th>
                     <th className="text-left px-6 py-3 font-medium text-gray-500 whitespace-nowrap">Dernière fois</th>
+                    <th className="text-center px-4 py-3 font-medium text-gray-500 w-16">Likes</th>
                     <th className="px-6 py-3 font-medium text-gray-500 w-12" aria-label="Actions"></th>
                   </tr>
                 </thead>
@@ -106,6 +109,9 @@ export default async function Home() {
                             month: "short",
                             year: "numeric",
                           })}
+                        </td>
+                        <td className="px-4 py-4 text-center">
+                          <LikeButton id={m._id} likes={m.likes ?? 0} />
                         </td>
                         <td className="px-6 py-4 text-right">
                           <form

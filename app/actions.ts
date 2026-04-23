@@ -76,6 +76,18 @@ export async function deleteMetaphor(id: string) {
   }
 }
 
+export async function likeMetaphor(id: string) {
+  try {
+    await dbConnect();
+    await Metaphor.findByIdAndUpdate(id, { $inc: { likes: 1 } });
+    revalidatePath('/');
+    return { success: true };
+  } catch (err) {
+    console.error(err);
+    return { error: 'Impossible de liker cette analogie.' };
+  }
+}
+
 export async function getMetaphors() {
   await dbConnect();
   const metaphors = await Metaphor.find({}).sort({ createdAt: -1 }).lean();
