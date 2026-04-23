@@ -13,11 +13,12 @@ export default function LikeButton({ id, likes }: { id: string; likes: number })
     if (liked) return;
     setCount((c) => c + 1);
     setLiked(true);
-    startTransition(() => likeMetaphor(id));
+    startTransition(() => { likeMetaphor(id); });
   }
 
   return (
     <button
+      type="button"
       onClick={handleLike}
       disabled={liked || isPending}
       title={liked ? 'Déjà liké' : 'Liker cette analogie'}
