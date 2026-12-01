@@ -1,38 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bingo des analogies
 
-## Getting Started
+Une petite application née d'une blague entre collègues : on note les analogies et métaphores qui reviennent en réunion, l'appli les compte, en tire des statistiques et génère des grilles de bingo pour la prochaine réunion.
 
-First, run the development server:
+**Démo :** [bingo-rose.vercel.app](https://bingo-rose.vercel.app)
+
+## Fonctionnalités
+
+- **Saisie et compteur** : chaque analogie ajoutée est dédoublonnée (texte normalisé : casse, ponctuation, espaces). Si elle existe déjà, son compteur augmente et la date de l'occurrence est enregistrée.
+- **Likes** : on peut voter pour ses analogies préférées.
+- **Grille de bingo 5 × 5** : générée au hasard à partir des analogies enregistrées, avec une case libre au centre et la détection automatique des lignes, colonnes et diagonales gagnantes.
+- **Statistiques** : occurrences par jour, semaine et mois, classement des analogies les plus fréquentes, graphiques.
+
+## Stack
+
+Next.js 16 (App Router, Server Actions) · React 19 · TypeScript · MongoDB / Mongoose · Tailwind CSS 4 · Recharts · Vercel
+
+Points techniques :
+- écriture atomique en base (`findOneAndUpdate` avec `upsert`, `$inc`, `$push`) pour éviter les doublons en cas de saisies simultanées ;
+- connexion MongoDB mise en cache pour les fonctions serverless ;
+- pages rendues côté serveur et revalidées après chaque action.
+
+## Lancer en local
 
 ```bash
+npm install
+# créer un fichier .env.local avec MONGODB_URI=<votre chaîne de connexion MongoDB>
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-Upgrade
+Puis ouvrir [http://localhost:3000](http://localhost:3000).
